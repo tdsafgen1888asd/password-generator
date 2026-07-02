@@ -4,37 +4,37 @@
 
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-blue)]()
 [![Build](https://img.shields.io/badge/built%20with-Tauri%20v2-24c8a8)](https://tauri.app)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+> 所有密码/密钥在本地浏览器生成，使用操作系统级加密随机数，**零网络请求**。数据不上传、不存储、不留痕。
 
 ## ✨ 功能
 
-### 密码生成
-- **一键批量生成** — 支持 1/10/20/50/100 组
-- **自定义长度** — 6~64 位，数字输入 + 滑块 + 预设按钮
-- **字符类型选择** — 大写/小写/数字/特殊字符自由组合
-- **苹果格式** — `xxxx-xxxx-xxxx-xxxx` 分段式，自动去除易混淆字符
-- **密码强度指示** — 实时评估（弱/中等/强/极强）
-- **一键复制** — 单条复制 / 全部复制
+### 🔑 密码生成
+
+- **一键批量生成** — 支持 1 / 10 / 20 / 50 / 100 组
+- **自定义长度** — 6~64 位，数字输入 + 滑块 + 一键预设
+- **字符类型自由组合** — 大写 / 小写 / 数字 / 特殊字符
+- **🍎 苹果格式** — `xxxx-xxxx-xxxx-xxxx` 分段式密码，自动去除易混淆字符
+- **密码强度实时评估** — 弱 / 中等 / 强 / 极强
+- **一键复制** — 单条复制 / 复制全部
 - **导出 CSV** — 批量导出保存
 
-### SSH 密钥生成
-- **Ed25519** — 推荐算法，速度快安全性高
-- **RSA** — 支持 2048/3072/4096 位
-- **ECDSA** — 支持 P-256/P-384/P-521 曲线
-- **标准 OpenSSH 格式** — 公钥可直接添加到 `authorized_keys`
-- **PEM 私钥** — 可直接用于 `ssh -i`
-- **SHA256 指纹** — 与 `ssh-keygen -lf` 输出一致
-- **一键下载** — 分别下载公钥和私钥文件
+### 🔐 SSH 密钥生成
 
-### 安全特性
-- 所有密码/密钥在**浏览器本地生成**，使用 `crypto.getRandomValues()`（操作系统级真随机）
-- 不联网，不上传任何数据
-- 密码/密钥仅存在于当前会话内存中
+- **Ed25519** — 推荐算法，速度快，安全性高
+- **RSA** — 支持 2048 / 3072 / 4096 位
+- **ECDSA** — 支持 P-256 / P-384 / P-521 曲线
+- **标准 OpenSSH 公钥格式** — 可直接粘贴到 `authorized_keys`
+- **PEM 私钥** — 可直接用于 `ssh -i`
+- **SHA256 指纹** — 与 `ssh-keygen -lf` 输出格式一致
+- **一键下载** — 分别下载 `.pub` 公钥和私钥文件
 
 ## 📦 安装
 
 ### 从 Release 下载（推荐）
 
-前往 [Releases](https://github.com/zyj/password-generator/releases) 下载对应平台安装包：
+前往 [Releases](https://github.com/tdsafgen1888asd/password-generator/releases) 下载对应平台安装包：
 
 | 平台 | 格式 |
 |------|------|
@@ -49,7 +49,7 @@
 # 前置依赖
 # Node.js ≥ 20, Rust ≥ 1.77
 
-git clone https://github.com/zyj/password-generator.git
+git clone https://github.com/tdsafgen1888asd/password-generator.git
 cd password-generator
 npm install
 npm run tauri:build
