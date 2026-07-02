@@ -3,22 +3,20 @@ node_modules/
 
 # Build output
 dist/
-
-# Tauri / Rust
 src-tauri/target/
 
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
 *~
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
 
-# Env
+# Environment
 .env
 .env.local
 .env.*.local

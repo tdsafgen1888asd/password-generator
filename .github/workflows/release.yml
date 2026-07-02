@@ -14,7 +14,7 @@ jobs:
           - platform: macos-latest
             target: aarch64-apple-darwin
             os: macos
-          - platform: macos-latest
+          - platform: macos-13
             target: x86_64-apple-darwin
             os: macos
           - platform: ubuntu-latest
@@ -42,7 +42,12 @@ jobs:
         if: matrix.os == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
 
       - name: Install npm dependencies
         run: npm install
@@ -53,9 +58,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: '密码生成器 v__VERSION__'
-          releaseBody: 'See the assets to download this version.'
-          releaseDraft: true
+          releaseName: "密码生成器 v__VERSION__"
+          releaseBody: |
+            ## 📦 下载
+
+            | 平台 | 文件 |
+            |------|------|
+            | macOS (Apple Silicon) | `.dmg` |
+            | macOS (Intel) | `.dmg` |
+            | Linux | `.deb` / `.AppImage` |
+            | Windows | `.msi` / `.exe` |
+
+            ## 🔐 安全声明
+            所有密码/密钥在本地生成，使用系统级加密随机数，数据不上传。
+          releaseDraft: false
           prerelease: false
-          args: >
+          args: >-
             --target ${{ matrix.target }}
