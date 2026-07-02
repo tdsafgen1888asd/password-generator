@@ -1,0 +1,22 @@
+[package]
+name = "password-generator"
+version = "1.0.0"
+description = "安全密码与SSH密钥生成器"
+authors = ["zyj"]
+edition = "2021"
+
+[lib]
+name = "password_generator_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
